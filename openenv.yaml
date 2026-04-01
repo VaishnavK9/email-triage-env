@@ -1,0 +1,42 @@
+name: email-triage-env
+version: "1.0.0"
+description: >
+  An RL environment where an AI agent triages incoming emails by
+  classifying them into categories: urgent, normal, spam, support,
+  billing, or feedback. Rewards correct classification with bonus
+  penalties for missing urgent emails.
+
+author: your-team-name
+license: MIT
+
+observation_space:
+  subject: text
+  body: text
+  sender: text
+  step: integer
+  total_steps: integer
+
+action_space:
+  category:
+    type: discrete
+    values: [urgent, normal, spam, support, billing, feedback]
+
+tasks:
+  - name: easy_triage
+    description: Classify obvious emails (clear spam, clear urgent)
+    difficulty: easy
+
+  - name: medium_triage
+    description: Classify mixed emails including edge cases
+    difficulty: medium
+
+  - name: hard_triage
+    description: Classify tricky emails with misleading keywords
+    difficulty: hard
+
+tags:
+  - openenv
+  - email
+  - nlp
+  - triage
+  - real-world
